@@ -1,0 +1,106 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Inscription";
+}
+
+<h1 class="h3">Créer un compte</h1>
+<hr />
+<div class="row">
+    <div class="col-lg-6">
+        <form asp-action="Register" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Role" class="form-label"></label>
+                <select asp-for="Role" class="form-select">
+                    <option value="@Roles.Candidat">Candidat</option>
+                    <option value="@Roles.Entreprise">Entreprise</option>
+                </select>
+                <span asp-validation-for="Role" class="text-danger"></span>
+            </div>
+
+            <div class="row" id="block-nom-prenom">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Nom" class="form-label"></label>
+                    <input asp-for="Nom" class="form-control" />
+                    <span asp-validation-for="Nom" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Prenom" class="form-label"></label>
+                    <input asp-for="Prenom" class="form-control" />
+                    <span asp-validation-for="Prenom" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label"></label>
+                <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Telephone" class="form-label"></label>
+                <input asp-for="Telephone" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Adresse" class="form-label"></label>
+                <input asp-for="Adresse" class="form-control" />
+            </div>
+
+            <div id="block-candidat" class="mb-3">
+                <div class="mb-3">
+                    <label asp-for="Cin" class="form-label"></label>
+                    <input asp-for="Cin" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CvFile" class="form-label"></label>
+                    <input asp-for="CvFile" type="file" class="form-control" accept=".pdf,.doc,.docx" />
+                </div>
+            </div>
+
+            <div id="block-entreprise" class="d-none">
+                <div class="mb-3">
+                    <label asp-for="NomEntreprise" class="form-label"></label>
+                    <input asp-for="NomEntreprise" class="form-control" />
+                    <span asp-validation-for="NomEntreprise" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="NumeroEnregistrement" class="form-label"></label>
+                    <input asp-for="NumeroEnregistrement" class="form-control" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-gs-primary">S’inscrire</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const role = document.getElementById('Role');
+            const bc = document.getElementById('block-candidat');
+            const be = document.getElementById('block-entreprise');
+            const bnp = document.getElementById('block-nom-prenom');
+            function sync() {
+                const v = role.value;
+                const isCand = v === '@Roles.Candidat';
+                bc.classList.toggle('d-none', !isCand);
+                bnp.classList.toggle('d-none', !isCand);
+                be.classList.toggle('d-none', isCand);
+            }
+            role.addEventListener('change', sync);
+            sync();
+        })();
+    </script>
+}

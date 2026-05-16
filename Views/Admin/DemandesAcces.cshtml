@@ -1,0 +1,263 @@
+@model IEnumerable<GestionStages.Models.EntrepriseUser>
+@{
+    ViewData["Title"] = "Demandes d'accès";
+}
+
+<style>
+    :root {
+        --primary: #4F46E5;
+        --primary-hover: #4338CA;
+        --danger: #EF4444;
+        --danger-hover: #DC2626;
+        --success: #10B981;
+        --success-hover: #059669;
+        --surface: rgba(255, 255, 255, 0.95);
+        --text-main: #1F2937;
+        --text-muted: #6B7280;
+    }
+    
+    .page-container {
+        padding: 2rem 0;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary), #818CF8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+        font-size: 2.25rem;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.025em;
+    }
+
+    .glass-card {
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+        box-shadow: 0 15px 50px -10px rgba(0,0,0,0.12);
+    }
+
+    .custom-table {
+        margin: 0;
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .custom-table th {
+        background: #F8FAFC;
+        color: #475569;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .custom-table td {
+        padding: 1.25rem 1.5rem;
+        vertical-align: middle;
+        color: var(--text-main);
+        border-bottom: 1px solid #F1F5F9;
+        transition: background-color 0.2s ease;
+    }
+
+    .custom-table tbody tr:hover td {
+        background-color: #F8FAFC;
+    }
+    
+    .custom-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .entreprise-name {
+        font-weight: 600;
+        color: #0F172A;
+        font-size: 1.05rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .contact-name {
+        font-weight: 500;
+        color: #334155;
+    }
+
+    .contact-sub {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .badge-pending {
+        background: #FEF3C7;
+        color: #D97706;
+        padding: 0.4em 0.8em;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .action-btn {
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.875rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+
+    .btn-accept {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+    }
+
+    .btn-accept:hover {
+        background: var(--success);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-reject {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger);
+    }
+
+    .btn-reject:hover {
+        background: var(--danger);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .empty-icon {
+        font-size: 3.5rem;
+        color: #CBD5E1;
+        margin-bottom: 1rem;
+    }
+
+    /* Animation d'apparition */
+    @@keyframes slideIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-slide-in {
+        animation: slideIn 0.5s ease-out forwards;
+    }
+</style>
+
+<div class="page-container animate-slide-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="page-header m-0">Demandes d'accès</h1>
+        <div>
+            <span class="badge" style="background: var(--primary); font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 20px; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);">
+                @Model.Count() en attente
+            </span>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" style="background: #ECFDF5; color: #065F46; border-radius: 12px;" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="glass-card">
+        <div class="table-responsive">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Entreprise</th>
+                        <th>Contact</th>
+                        <th>Enregistrement</th>
+                        <th>Statut</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="entreprise-name">@item.NomEntreprise</div>
+                                <div class="contact-sub">
+                                    <i class="bi bi-envelope-fill text-muted me-1"></i>@item.Email
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-name">@item.Prenom @item.Nom</div>
+                                <div class="contact-sub">
+                                    <i class="bi bi-telephone-fill text-muted me-1"></i>@item.Telephone
+                                </div>
+                            </td>
+                            <td>
+                                <span class="text-muted font-monospace" style="background: #F1F5F9; padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.85rem;">
+                                    @item.NumeroEnregistrement
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge-pending">
+                                    <i class="bi bi-hourglass-split"></i> En attente
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2 justify-content-end">
+                                    <form asp-action="Accepter" method="post" asp-route-id="@item.Id">
+                                        <button type="submit" class="action-btn btn-accept" title="Accepter la demande">
+                                            <i class="bi bi-check-lg"></i> Approuver
+                                        </button>
+                                    </form>
+                                    <form asp-action="Refuser" method="post" asp-route-id="@item.Id">
+                                        <button type="submit" class="action-btn btn-reject" onclick="return confirm('Êtes-vous sûr de vouloir refuser et supprimer cette entreprise ?');" title="Refuser la demande">
+                                            <i class="bi bi-x-lg"></i> Refuser
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <i class="bi bi-inbox empty-icon"></i>
+                                    <h5 class="text-muted mb-1">Aucune demande en attente</h5>
+                                    <p class="text-muted small">Toutes les demandes d'accès ont été traitées avec succès.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

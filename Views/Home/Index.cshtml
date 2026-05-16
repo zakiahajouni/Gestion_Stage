@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+    ViewData["MainContainerClass"] = "";
+    ViewData["ShowLandingFooter"] = true;
+}
+
+<section class="hero-section" id="accueil">
+    <div class="container hero-content">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-6">
+                <span class="hero-badge">Stages · Candidatures · Suivi</span>
+                <h1 class="hero-title">
+                    Votre carrière commence avec <span>le bon stage</span>
+                </h1>
+                <p class="hero-lead mt-3">
+                    Une plateforme claire et sécurisée pour les candidats, les entreprises et les équipes administratives.
+                    Parcourez les offres, postulez en quelques clics et suivez vos candidatures en temps réel.
+                </p>
+                <div class="d-flex flex-wrap gap-2 gap-md-3 mt-4">
+                    <a class="btn btn-gs-primary btn-lg" asp-controller="Offres" asp-action="Index">Voir les offres</a>
+                    <a class="btn btn-gs-outline btn-lg" asp-controller="Account" asp-action="Register">Créer un compte</a>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-visual text-lg-end">
+                <img src="~/images/hero-illustration.svg" class="img-fluid" alt="Illustration : recherche de stage et dossiers" loading="eager" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-landing alt" id="fonctionnalites">
+    <div class="container">
+        <h2 class="section-title">Fonctionnalités</h2>
+        <p class="section-sub">Tout ce dont vous avez besoin pour gérer le cycle de vie d’un stage, de la publication à la décision.</p>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrap bg-primary bg-opacity-10 text-primary">🔐</div>
+                    <h3>Comptes sécurisés</h3>
+                    <p>Inscription, rôles et sessions conformes aux bonnes pratiques ASP.NET Identity.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrap bg-success bg-opacity-10 text-success">📋</div>
+                    <h3>Offres &amp; filtres</h3>
+                    <p>Consultez les stages ouverts, recherchez par mots-clés et accédez au détail de chaque offre.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrap bg-warning bg-opacity-10 text-warning">📎</div>
+                    <h3>Candidatures</h3>
+                    <p>Postulez, joignez CV et lettres, suivez le statut : en attente, acceptée ou refusée.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="icon-wrap bg-info bg-opacity-10 text-info">🔔</div>
+                    <h3>Notifications</h3>
+                    <p>Restez informé des changements sur vos dossiers (évolution prévue dans le projet).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-landing" id="acteurs">
+    <div class="container">
+        <h2 class="section-title">Les acteurs</h2>
+        <p class="section-sub">Trois profils, une même plateforme — chacun avec des droits adaptés au cahier des charges.</p>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <article class="actor-card">
+                    <img src="~/images/icon-candidat.svg" alt="" width="72" height="72" />
+                    <h3>Candidat</h3>
+                    <p>Inscription, profil, recherche d’offres, candidature et suivi des statuts.</p>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="actor-card">
+                    <img src="~/images/icon-entreprise.svg" alt="" width="72" height="72" />
+                    <h3>Entreprise</h3>
+                    <p>Publication et gestion des offres, réception des candidatures, acceptation ou refus.</p>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="actor-card">
+                    <img src="~/images/icon-admin.svg" alt="" width="72" height="72" />
+                    <h3>Administrateur</h3>
+                    <p>Supervision, validation des entreprises, statistiques et pilotage de la plateforme.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-landing alt" id="partenaires">
+    <div class="container">
+        <h2 class="section-title">Ils nous font confiance</h2>
+        <p class="section-sub">Écoles, entreprises et organismes : ajoutez vos logos dans le dossier des images du site pour personnaliser cette rangée.</p>
+        <div class="partners-row">
+            <img src="~/images/partner-ecole.svg" width="140" height="44" alt="Logo partenaire école ou université" />
+            <img src="~/images/partner-tech.svg" width="140" height="44" alt="Logo partenaire technologique" />
+            <img src="~/images/partner-cci.svg" width="140" height="44" alt="Logo chambre de commerce ou organisme" />
+            <img src="~/images/partner-reseau.svg" width="140" height="44" alt="Logo réseau professionnel" />
+        </div>
+    </div>
+</section>
+
+<section class="cta-section" id="rejoindre">
+    <div class="container">
+        <h2>Prêt à passer à l’action ?</h2>
+        <p>Créez votre compte ou parcourez les offres dès maintenant.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a class="btn btn-light" asp-controller="Offres" asp-action="Index">Explorer les offres</a>
+            <a class="btn btn-outline-light" asp-controller="Account" asp-action="Register">S’inscrire</a>
+        </div>
+    </div>
+</section>

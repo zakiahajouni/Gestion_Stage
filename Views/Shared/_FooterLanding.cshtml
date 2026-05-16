@@ -1,0 +1,26 @@
+<footer class="footer-landing" id="contact">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="footer-brand">
+                    <img src="~/images/logo-gestion-stages.svg" width="36" height="36" alt="" />
+                    GestionStages
+                </div>
+                <p class="mb-0">Plateforme sécurisée pour publier des stages, candidater et suivre les candidatures.</p>
+            </div>
+            <div class="col-md-4">
+                <strong class="text-white d-block mb-2">Navigation</strong>
+                <a class="d-block mb-1" asp-controller="Home" asp-action="Index">Accueil</a>
+                <a class="d-block mb-1" asp-controller="Offres" asp-action="Index">Catalogue des offres</a>
+                <a class="d-block" asp-controller="Home" asp-action="Privacy">Confidentialité</a>
+            </div>
+            <div class="col-md-4">
+                <strong class="text-white d-block mb-2">Compte</strong>
+                <a class="d-block mb-1" asp-controller="Account" asp-action="Login">Connexion</a>
+                <a class="d-block" asp-controller="Account" asp-action="Register">Inscription candidat / entreprise</a>
+            </div>
+        </div>
+        <hr class="border-secondary my-4 opacity-25" />
+        <p class="mb-0 text-center small">&copy; @DateTime.UtcNow.Year GestionStages — Projet de gestion de stages.</p>
+    </div>
+</footer>

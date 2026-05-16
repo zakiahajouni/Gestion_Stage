@@ -1,0 +1,101 @@
+@model IEnumerable<GestionStages.Models.Candidature>
+
+@{
+    ViewData["Title"] = "Candidatures reçues";
+}
+
+<div class="mb-4">
+    <h1>Candidatures reçues pour vos offres</h1>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Candidat</th>
+                        <th>Offre concernée</th>
+                        <th>Date de réception</th>
+                        <th>CV</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>
+                                <strong>@item.Candidat.Nom @item.Candidat.Prenom</strong><br/>
+                                <small class="text-muted"><a href="mailto:@item.Candidat.Email">@item.Candidat.Email</a></small><br/>
+                                <small class="text-muted"><i class="bi bi-telephone"></i> @(item.Candidat.Telephone ?? "Non renseigné")</small>
+                            </td>
+                            <td>
+                                <a asp-controller="Offres" asp-action="Details" asp-route-id="@item.OffreStageId" class="text-decoration-none">
+                                    @item.Offre.Titre
+                                </a>
+                            </td>
+                            <td>@item.DatePostulation.ToString("g")</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.Candidat.CvPath))
+                                {
+                                    <a href="@item.Candidat.CvPath" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-file-pdf"></i> Voir CV
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Aucun CV</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.Statut == GestionStages.Models.StatutCandidature.EnAttente)
+                                {
+                                    <span class="badge bg-warning text-dark">En attente</span>
+                                }
+                                else if (item.Statut == GestionStages.Models.StatutCandidature.Acceptee || (int)item.Statut == 1)
+                                {
+                                    <span class="badge bg-success">Acceptée</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Refusée</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.Statut == GestionStages.Models.StatutCandidature.EnAttente)
+                                {
+                                    <div class="d-flex gap-2">
+                                        <form asp-action="Traiter" method="post" asp-route-id="@item.Id">
+                                            <input type="hidden" name="statut" value="Acceptee" />
+                                            <button type="submit" class="btn btn-sm btn-success" title="Accepter"><i class="bi bi-check-lg"></i></button>
+                                        </form>
+                                        <form asp-action="Traiter" method="post" asp-route-id="@item.Id">
+                                            <input type="hidden" name="statut" value="Refusee" />
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Refuser"><i class="bi bi-x-lg"></i></button>
+                                        </form>
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">Vous n'avez pas encore reçu de candidatures.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

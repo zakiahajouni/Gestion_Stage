@@ -1,0 +1,42 @@
+@using GestionStages.Models
+@model ApplicationUser
+@{
+    ViewData["Title"] = "Mon Profil";
+}
+
+<h1 class="mb-4">Mon Profil</h1>
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+        <h5 class="card-title text-primary mb-3">Informations Personnelles</h5>
+        <div class="row mb-2">
+            <div class="col-sm-3 fw-bold">Nom et Prénom:</div>
+            <div class="col-sm-9">@Model.Nom @Model.Prenom</div>
+        </div>
+        <div class="row mb-2">
+            <div class="col-sm-3 fw-bold">Email:</div>
+            <div class="col-sm-9">@Model.Email</div>
+        </div>
+        <div class="row mb-2">
+            <div class="col-sm-3 fw-bold">Téléphone:</div>
+            <div class="col-sm-9">@Model.Telephone</div>
+        </div>
+        <div class="row mb-2">
+            <div class="col-sm-3 fw-bold">Adresse:</div>
+            <div class="col-sm-9">@Model.Adresse</div>
+        </div>
+
+        @if (Model is EntrepriseUser entreprise)
+        {
+            <hr />
+            <h5 class="card-title text-primary mb-3">Informations Entreprise</h5>
+            <div class="row mb-2">
+                <div class="col-sm-3 fw-bold">Nom de l'entreprise:</div>
+                <div class="col-sm-9">@entreprise.NomEntreprise</div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-sm-3 fw-bold">N° d'enregistrement:</div>
+                <div class="col-sm-9">@entreprise.NumeroEnregistrement</div>
+            </div>
+        }
+    </div>
+</div>

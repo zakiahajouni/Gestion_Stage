@@ -1,0 +1,56 @@
+@using GestionStages.Models
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var isAdmin = User.IsInRole(Roles.Administrateur);
+}
+
+<div class="position-sticky pt-3">
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Dashboard" asp-action="Index">
+                Tableau de bord
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Profile" asp-action="Index">
+                Profil
+            </a>
+        </li>
+        @if (isAdmin)
+        {
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Admin" asp-action="DemandesAcces">
+                    Demandes d'accès à la plateforme
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Categories" asp-action="Index">
+                    Catégories de stage
+                </a>
+            </li>
+        }
+        @if (User.IsInRole(Roles.Entreprise))
+        {
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="MesOffres" asp-action="Index">
+                    Mes offres de stage
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Candidatures" asp-action="EntrepriseCandidatures">
+                    Candidatures reçues
+                </a>
+            </li>
+        }
+        @if (User.IsInRole(Roles.Candidat))
+        {
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Candidatures" asp-action="MesDemandes">
+                    Mes demandes
+                </a>
+            </li>
+        }
+    </ul>
+</div>

@@ -1,0 +1,65 @@
+@model IEnumerable<GestionStages.Models.EntrepriseUser>
+@{
+    ViewData["Title"] = "Demandes d'accès Entreprises";
+}
+
+<h1 class="mb-4">Demandes d'accès à la plateforme</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nom de l'entreprise</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Téléphone</th>
+                        <th>N° d'enregistrement</th>
+                <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@item.NomEntreprise</td>
+                        <td>@item.Email</td>
+                        <td>@item.Nom @item.Prenom</td>
+                        <td>@item.Telephone</td>
+                        <td>@item.NumeroEnregistrement</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <form asp-action="Accepter" method="post" asp-route-id="@item.Id">
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        <i class="bi bi-check-circle"></i> Accepter
+                                    </button>
+                                </form>
+                                <form asp-action="Refuser" method="post" asp-route-id="@item.Id">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Êtes-vous sûr de vouloir refuser et supprimer cette entreprise ?');">
+                                        <i class="bi bi-x-circle"></i> Refuser
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            Aucune demande d'accès entreprise en attente pour le moment.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

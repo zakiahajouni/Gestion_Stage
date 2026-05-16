@@ -1,0 +1,61 @@
+@model IEnumerable<GestionStages.Models.Candidature>
+
+@{
+    ViewData["Title"] = "Mes demandes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Mes candidatures</h1>
+    <a asp-controller="Offres" asp-action="Index" class="btn btn-outline-primary">Parcourir les offres</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Offre de stage</th>
+                <th>Entreprise</th>
+                <th>Date de candidature</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model) {
+                <tr>
+                    <td class="fw-bold">@item.Offre.Titre</td>
+                    <td>@item.Offre.Entreprise.NomEntreprise</td>
+                    <td>@item.DatePostulation.ToString("g")</td>
+                    <td>
+                        @if (item.Statut == GestionStages.Models.StatutCandidature.EnAttente)
+                        {
+                            <span class="badge bg-warning text-dark">En attente</span>
+                        }
+                        else if (item.Statut == GestionStages.Models.StatutCandidature.Acceptee || (int)item.Statut == 1)
+                        {
+                            <span class="badge bg-success">Acceptée</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Refusée</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="DetailsDemande" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Détails</a>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">Vous n'avez pas encore postulé à des offres.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

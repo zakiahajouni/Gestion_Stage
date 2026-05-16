@@ -1,0 +1,71 @@
+@model GestionStages.Models.OffreStage
+
+@{
+    ViewData["Title"] = "Modifier une offre";
+}
+
+<h1>Modifier l'offre de stage</h1>
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="mb-3">
+                <label asp-for="Titre" class="form-label">Titre de l'offre *</label>
+                <input asp-for="Titre" class="form-control" required />
+                <span asp-validation-for="Titre" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CategorieId" class="form-label">Catégorie</label>
+                    <select asp-for="CategorieId" class="form-select" asp-items="ViewBag.CategorieId">
+                        <option value="">-- Sélectionnez une catégorie --</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="DateLimite" class="form-label">Date limite de candidature *</label>
+                    <input asp-for="DateLimite" type="date" min="@DateTime.UtcNow.ToString("yyyy-MM-dd")" class="form-control" required />
+                    <span asp-validation-for="DateLimite" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Type" class="form-label">Type</label>
+                    <input asp-for="Type" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="TypeContrat" class="form-label">Type de contrat</label>
+                    <input asp-for="TypeContrat" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="NbPlaces" class="form-label">Nombre de places</label>
+                    <input asp-for="NbPlaces" type="number" min="1" class="form-control" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Lieu" class="form-label">Lieu</label>
+                <input asp-for="Lieu" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Description (optionnelle)</label>
+                <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 mt-4">
+                <button type="submit" class="btn btn-primary px-4">Enregistrer les modifications</button>
+                <a asp-action="Index" class="btn btn-outline-secondary ms-2">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

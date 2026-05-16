@@ -1,0 +1,42 @@
+@model GestionStages.Models.OffreStage
+@{
+    ViewData["Title"] = Model.Titre;
+}
+
+<article>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+    <h1 class="h3">@Model.Titre</h1>
+    <p class="text-muted">@Model.Entreprise.NomEntreprise</p>
+    <dl class="row">
+        <dt class="col-sm-3">Limite</dt>
+        <dd class="col-sm-9">@Model.DateLimite.ToString("d")</dd>
+        <dt class="col-sm-3">Type</dt>
+        <dd class="col-sm-9">@Model.Type / @Model.TypeContrat</dd>
+        <dt class="col-sm-3">Lieu</dt>
+        <dd class="col-sm-9">@(Model.Lieu ?? "—")</dd>
+        <dt class="col-sm-3">Statut</dt>
+        <dd class="col-sm-9">@Model.Statut</dd>
+    </dl>
+    <div class="mb-3" style="white-space: pre-wrap">@Model.Description</div>
+    
+    <div class="d-flex gap-3 mt-4">
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Postuler (Créer un compte)</a>
+        }
+        else if (User.IsInRole(GestionStages.Models.Roles.Candidat))
+        {
+            <form asp-action="Postuler" method="post" asp-route-id="@Model.Id">
+                <button type="submit" class="btn btn-primary">Postuler</button>
+            </form>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary">← Toutes les offres</a>
+    </div>
+</article>
